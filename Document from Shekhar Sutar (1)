@@ -1,0 +1,103 @@
+import java.util.Scanner;
+
+public class MatrixOperations {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int[][] matrixA = new int[2][2];
+        int[][] matrixB = new int[2][2];
+
+        System.out.println("Enter elements of the first 2x2 matrix (A):");
+        readMatrix(scanner, matrixA);
+
+        System.out.println("Enter elements of the second 2x2 matrix (B):");
+        readMatrix(scanner, matrixB);
+
+        while (true) {
+            System.out.println("\nChoose an operation:");
+            System.out.println("1. Addition (A + B)");
+            System.out.println("2. Multiplication (A * B)");
+            System.out.println("3. Transpose (of A)");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice (1-4): ");
+            int choice = scanner.nextInt();
+
+            switch (choice) {
+                case 1:
+                    addMatrices(matrixA, matrixB);
+                    break;
+                case 2:
+                    multiplyMatrices(matrixA, matrixB);
+                    break;
+                case 3:
+                    transposeMatrix(matrixA);
+                    break;
+                case 4:
+                    System.out.println("Exiting program.");
+                    scanner.close();
+                    return;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+        }
+    }
+
+    // Helper method to read matrix elements from the user
+    public static void readMatrix(Scanner scanner, int[][] matrix) {
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                System.out.print("Enter element [" + i + "][" + j + "]: ");
+                matrix[i][j] = scanner.nextInt();
+            }
+        }
+    }
+
+    // Method to add two 2x2 matrices
+    public static void addMatrices(int[][] mat1, int[][] mat2) {
+        int[][] result = new int[2][2];
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                result[i][j] = mat1[i][j] + mat2[i][j];
+            }
+        }
+        System.out.println("\nResult of Addition (A + B):");
+        printMatrix(result);
+    }
+
+    // Method to multiply two 2x2 matrices
+    public static void multiplyMatrices(int[][] mat1, int[][] mat2) {
+        int[][] result = new int[2][2];
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                result[i][j] = 0;
+                for (int k = 0; k < 2; k++) {
+                    result[i][j] += mat1[i][k] * mat2[k][j];
+                }
+            }
+        }
+        System.out.println("\nResult of Multiplication (A * B):");
+        printMatrix(result);
+    }
+
+    // Method to transpose a 2x2 matrix
+    public static void transposeMatrix(int[][] matrix) {
+        int[][] result = new int[2][2];
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                result[j][i] = matrix[i][j];
+            }
+        }
+        System.out.println("\nResult of Transpose (of A):");
+        printMatrix(result);
+    }
+
+    // Helper method to print a 2x2 matrix
+    public static void printMatrix(int[][] matrix) {
+        for (int i = 0; i < 2; i++) {
+            for (int j = 0; j < 2; j++) {
+                System.out.print(matrix[i][j] + "\t");
+            }
+            System.out.println();
+        }
+    }
+}
